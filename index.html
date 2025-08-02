@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Unificada PRO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-university"></i> Banca Universal PRO</h1>
+            <p>Gestiona todas tus cuentas en un solo lugar</p>
+            <button id="toggle-theme"><i class="fas fa-moon"></i></button>
+        </header>
+
+        <div class="dashboard">
+            <div class="saldo">
+                <h2><i class="fas fa-wallet"></i> Saldo Total: <span id="saldo-total">$0.00</span></h2>
+                <div class="tasas-cambio" id="tasas-cambio">
+                    <h3><i class="fas fa-chart-line"></i> Tasas de Cambio</h3>
+                    <div class="loader"></div>
+                </div>
+            </div>
+
+            <div class="cuentas">
+                <h3><i class="fas fa-link"></i> Cuentas Vinculadas</h3>
+                <ul id="lista-cuentas"></ul>
+                <button id="agregar-cuenta"><i class="fas fa-plus"></i> Vincular Cuenta</button>
+            </div>
+
+            <div class="operaciones">
+                <h3><i class="fas fa-exchange-alt"></i> Operaciones</h3>
+                <select id="cuenta-origen">
+                    <!-- Dinámico -->
+                </select>
+                <select id="tipo-operacion">
+                    <option value="transferir">Transferir a otra cuenta</option>
+                    <option value="retirar">Retirar efectivo</option>
+                    <option value="depositar">Depositar</option>
+                </select>
+                <div id="destino-container" style="display:none;">
+                    <select id="tipo-destino">
+                        <option value="cuenta">Otra cuenta</option>
+                        <option value="contacto">Contacto frecuente</option>
+                    </select>
+                    <select id="cuenta-destino" style="display:none;">
+                        <!-- Dinámico -->
+                    </select>
+                    <select id="contacto-destino" style="display:none;">
+                        <!-- Dinámico -->
+                    </select>
+                </div>
+                <input type="number" id="monto" placeholder="Monto ($)" min="0.01" step="0.01">
+                <button id="ejecutar"><i class="fas fa-check-circle"></i> Ejecutar</button>
+                <div id="mensaje" class="mensaje"></div>
+            </div>
+
+            <div class="historial">
+                <h3><i class="fas fa-history"></i> Historial</h3>
+                <ul id="lista-historial"></ul>
+            </div>
+
+            <div class="graficos">
+                <h3><i class="fas fa-chart-pie"></i> Análisis de Gastos</h3>
+                <canvas id="grafico-gastos"></canvas>
+            </div>
+
+            <div class="contactos">
+                <h3><i class="fas fa-address-book"></i> Contactos Frecuentes</h3>
+                <button id="nuevo-contacto"><i class="fas fa-plus"></i> Nuevo Contacto</button>
+                <ul id="lista-contactos"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Contactos -->
+    <div id="contacto-modal" class="modal">
+        <div class="modal-content">
+            <h3>💾 Guardar Contacto</h3>
+            <input type="text" id="contacto-nombre" placeholder="Nombre (opcional)">
+            <input type="text" id="contacto-banco" placeholder="Banco" required>
+            <input type="text" id="contacto-cuenta" placeholder="N° Cuenta" required>
+            <select id="contacto-moneda">
+                <option value="PEN">Soles</option>
+                <option value="USD">Dólares</option>
+                <option value="EUR">Euros</option>
+            </select>
+            <button id="guardar-contacto">Guardar</button>
+            <button id="cancelar-contacto">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
